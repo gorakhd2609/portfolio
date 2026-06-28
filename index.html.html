@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gorakh Dorle | Cloud & DevOps Engineer</title>
+<style>
+:root {
+  --bg:       #faf9f7;
+  --bg2:      #f4f1ec;
+  --card:     #ffffff;
+  --border:   #e8e2d9;
+  --accent:   #b07d4f;
+  --accent2:  #7a6652;
+  --accent3:  #4a7c6f;
+  --text:     #1c1917;
+  --muted:    #78716c;
+  --light:    #a8a29e;
+  --shadow:   rgba(28,25,23,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,249,247,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-weight:800;font-size:1rem;letter-spacing:0.04em;color:var(--text);}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;letter-spacing:0.07em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--accent);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:7rem 3rem 4rem;max-width:1100px;margin:0 auto;}
+.hero-left{flex:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.9rem;border:1px solid var(--border);border-radius:100px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2rem;background:var(--card);}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-name{font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-0.03em;color:var(--text);margin-bottom:1.5rem;}
+.hero-name em{font-style:normal;color:var(--accent);}
+.hero-title{font-size:0.95rem;color:var(--accent3);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-bio{font-size:0.95rem;color:var(--muted);line-height:1.9;max-width:480px;margin-bottom:2.5rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn{padding:0.75rem 1.75rem;border-radius:6px;font-size:0.82rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all 0.2s;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent2);}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.hero-right{padding-left:5rem;display:flex;flex-direction:column;gap:1rem;min-width:220px;}
+.hero-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;box-shadow:0 2px 12px var(--shadow);}
+.hero-stat-num{font-size:1.8rem;font-weight:800;color:var(--text);line-height:1;}
+.hero-stat-label{font-size:0.72rem;color:var(--light);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;}
+.hero-stat-accent{color:var(--accent);}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);max-width:1100px;margin:0 auto;}
+
+/* SECTIONS */
+section{padding:5rem 3rem;max-width:1100px;margin:0 auto;}
+
+/* SECTION LABEL */
+.sec-label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:0.75rem;}
+.sec-title{font-size:2.2rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:3rem;color:var(--text);}
+.sec-title span{color:var(--accent);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:3fr 2fr;gap:4rem;align-items:start;}
+.about-text{color:var(--muted);line-height:2;font-size:0.95rem;}
+.about-text p+p{margin-top:1rem;}
+.info-list{display:flex;flex-direction:column;gap:0.75rem;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:0.82rem;}
+.info-key{color:var(--light);text-transform:uppercase;letter-spacing:0.07em;font-size:0.72rem;}
+.info-val{color:var(--text);font-weight:600;}
+
+/* SKILLS */
+.skills-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.skill-block{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;box-shadow:0 1px 6px var(--shadow);}
+.skill-block-title{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);}
+.skill-item{margin-bottom:1.1rem;}
+.skill-row{display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.4rem;}
+.skill-name{color:var(--text);}
+.skill-pct{color:var(--light);}
+.skill-track{background:var(--bg2);border-radius:3px;height:4px;overflow:hidden;}
+.skill-bar{height:100%;border-radius:3px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1);}
+.bar-warm{background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.bar-green{background:linear-gradient(90deg,var(--accent3),#3d9b88);}
+.bar-stone{background:linear-gradient(90deg,#78716c,#a8a29e);}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card);}
+.exp-item{padding:2rem;border-bottom:1px solid var(--border);transition:background 0.2s;}
+.exp-item:last-child{border-bottom:none;}
+.exp-item:hover{background:var(--bg2);}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;}
+.exp-role{font-size:1rem;font-weight:700;color:var(--text);}
+.exp-date{font-size:0.75rem;color:var(--light);background:var(--bg2);border:1px solid var(--border);padding:0.25rem 0.75rem;border-radius:100px;white-space:nowrap;}
+.exp-company{color:var(--accent);font-size:0.82rem;font-weight:600;margin-bottom:0.75rem;}
+.exp-desc{color:var(--muted);font-size:0.875rem;line-height:1.8;margin-bottom:1rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tag{padding:0.2rem 0.6rem;border-radius:4px;font-size:0.7rem;font-weight:600;background:var(--bg2);color:var(--muted);border:1px solid var(--border);}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;box-shadow:0 1px 6px var(--shadow);transition:box-shadow 0.2s,transform 0.2s;}
+.proj-card:hover{box-shadow:0 8px 30px var(--shadow);transform:translateY(-3px);}
+.proj-num{font-size:0.72rem;color:var(--light);letter-spacing:0.1em;margin-bottom:0.75rem;}
+.proj-title{font-size:0.95rem;font-weight:700;margin-bottom:0.75rem;color:var(--text);line-height:1.4;}
+.proj-desc{color:var(--muted);font-size:0.82rem;line-height:1.75;margin-bottom:1.25rem;}
+.proj-arrow{font-size:0.75rem;color:var(--accent);font-weight:600;letter-spacing:0.05em;}
+
+/* EDUCATION */
+.edu-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;box-shadow:0 1px 6px var(--shadow);}
+.edu-score{font-size:2rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:0.5rem;}
+.edu-deg{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:0.25rem;}
+.edu-school{font-size:0.78rem;color:var(--muted);margin-bottom:0.25rem;}
+.edu-year{font-size:0.72rem;color:var(--light);text-transform:uppercase;letter-spacing:0.07em;}
+
+/* CONTACT */
+#contact{text-align:center;}
+.contact-wrap{max-width:600px;margin:0 auto;}
+.contact-email{font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;color:var(--text);margin:2rem 0;letter-spacing:-0.01em;}
+.contact-email a{color:var(--accent);text-decoration:none;}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.contact-pill{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.25rem;border:1px solid var(--border);border-radius:100px;font-size:0.78rem;color:var(--muted);background:var(--card);text-decoration:none;transition:all 0.2s;}
+.contact-pill:hover{border-color:var(--accent);color:var(--accent);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;max-width:100%;background:var(--card);}
+.footer-name{font-size:0.8rem;font-weight:700;color:var(--text);}
+.footer-copy{font-size:0.75rem;color:var(--light);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero{flex-direction:column;padding:7rem 1.5rem 3rem;}
+  .hero-right{padding-left:0;flex-direction:row;flex-wrap:wrap;}
+  .hero-stat{flex:1;min-width:130px;}
+  .about-grid,.skills-cols,.proj-grid,.edu-row{grid-template-columns:1fr;}
+  section,nav,footer{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-right{min-width:unset;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Gorakh <span>Dorle</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;">
+<div id="hero" style="max-width:unset;">
+  <div class="hero-left">
+    <div class="hero-badge"><div class="hero-dot"></div> Available for Opportunities</div>
+    <h1 class="hero-name">Gorakh<br><em>Dorle</em></h1>
+    <div class="hero-title">Cloud & DevOps Engineer</div>
+    <p class="hero-bio">BCA graduate with hands-on experience in AWS Cloud, Linux Administration, Networking, Git, CI/CD, and Infrastructure Automation — focused on building scalable, reliable systems.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="hero-stat-num hero-stat-accent">15+</div>
+      <div class="hero-stat-label">AWS Services</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">Projects Deployed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">BCA</div>
+      <div class="hero-stat-label">Degree · 2025</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <div class="sec-label">About</div>
+    <div class="sec-title">Who I <span>Am</span></div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a BCA graduate from Sandip University, Nashik with a strong foundation in Cloud Computing and DevOps practices. I specialize in AWS infrastructure design, Linux system administration, and building robust CI/CD pipelines that enable fast, reliable software delivery.</p>
+      <p>I have built real-world projects involving serverless architectures, three-tier AWS deployments, and responsive cloud-hosted web applications. I approach every project with a focus on high availability, cost-efficiency, and clean infrastructure design.</p>
+      <p>I'm actively seeking a full-time role in Cloud or DevOps Engineering where I can contribute meaningfully, keep learning, and grow with an experienced team.</p>
+    </div>
+    <div class="info-list">
+      <div class="info-row"><span class="info-key">Location</span><span class="info-val">Beed, Maharashtra</span></div>
+      <div class="info-row"><span class="info-key">Degree</span><span class="info-val">BCA · 2025</span></div>
+      <div class="info-row"><span class="info-key">CGPA</span><span class="info-val">6.36 / 10</span></div>
+      <div class="info-row"><span class="info-key">Phone</span><span class="info-val">+91 8806228647</span></div>
+      <div class="info-row"><span class="info-key">Status</span><span class="info-val" style="color:var(--accent3)">Open to Work</span></div>
+      <div class="info-row"><span class="info-key">Focus</span><span class="info-val">Cloud · DevOps</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="sec-label">Expertise</div>
+    <div class="sec-title">Technical <span>Skills</span></div>
+  </div>
+  <div class="skills-cols">
+    <div class="skill-block reveal">
+      <div class="skill-block-title">☁ AWS Cloud</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">EC2 / VPC / S3</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-bar bar-warm" data-w="88"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">IAM / Security Groups</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-bar bar-warm" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">ALB / Auto Scaling / Route53</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-bar bar-warm" data-w="80"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">CloudWatch / CloudTrail</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-bar bar-warm" data-w="75"></div></div></div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">⚙ DevOps Tools</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Git / GitHub</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-bar bar-green" data-w="90"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Jenkins / CI/CD</span><span class="skill-pct">78%</span></div><div class="skill-track"><div class="skill-bar bar-green" data-w="78"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Docker</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-bar bar-green" data-w="75"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Terraform (IaC)</span><span class="skill-pct">70%</span></div><div class="skill-track"><div class="skill-bar bar-green" data-w="70"></div></div></div>
+    </div>
+    <div class="skill-block reveal">
+      <div class="skill-block-title">🐧 Linux & Networking</div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Linux Administration</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-bar bar-stone" data-w="85"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Shell Scripting</span><span class="skill-pct">80%</span></div><div class="skill-track"><div class="skill-bar bar-stone" data-w="80"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">Networking (DNS / VLANs)</span><span class="skill-pct">75%</span></div><div class="skill-track"><div class="skill-bar bar-stone" data-w="75"></div></div></div>
+      <div class="skill-item"><div class="skill-row"><span class="skill-name">HTML / CSS / JavaScript</span><span class="skill-pct">82%</span></div><div class="skill-track"><div class="skill-bar bar-stone" data-w="82"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="sec-label">Experience</div>
+    <div class="sec-title">Work <span>History</span></div>
+  </div>
+  <div class="exp-list reveal">
+    <div class="exp-item">
+      <div class="exp-top">
+        <div class="exp-role">Web Development Intern</div>
+        <div class="exp-date">Aug 2024 – Sep 2024</div>
+      </div>
+      <div class="exp-company">Internship Program</div>
+      <div class="exp-desc">Collaborated with a development team to design, build, and deploy responsive websites and web applications. Gained practical exposure to front-end and back-end technologies including HTML, CSS, JavaScript, jQuery, and MySQL across real project workflows.</div>
+      <div class="tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">MySQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="sec-label">Projects</div>
+    <div class="sec-title">Selected <span>Work</span></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-num">01 — Cloud</div>
+      <div class="proj-title">Cloud-Based Resume Screening System</div>
+      <p class="proj-desc">Serverless application hosted on Amazon S3 with a Python keyword-matching engine for automated candidate filtering and relevance scoring. Zero server management, high availability.</p>
+      <div class="tags" style="margin-bottom:1rem;"><span class="tag">AWS S3</span><span class="tag">Python</span><span class="tag">Serverless</span><span class="tag">JavaScript</span></div>
+      <div class="proj-arrow">View Project →</div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">02 — Infrastructure</div>
+      <div class="proj-title">AWS Three-Tier Web Architecture</div>
+      <p class="proj-desc">Highly available three-tier deployment on AWS. Configured VPC, subnets, route tables, NAT gateway, Application Load Balancer, and Auto Scaling across multiple availability zones.</p>
+      <div class="tags" style="margin-bottom:1rem;"><span class="tag">VPC</span><span class="tag">ALB</span><span class="tag">Auto Scaling</span><span class="tag">NAT</span></div>
+      <div class="proj-arrow">View Project →</div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-num">03 — Web</div>
+      <div class="proj-title">ComfortHome E-Commerce Website</div>
+      <p class="proj-desc">Responsive multi-page e-commerce site built with Bootstrap and JavaScript, deployed on AWS S3 with Static Website Hosting, bucket policies, and full end-to-end cloud configuration.</p>
+      <div class="tags" style="margin-bottom:1rem;"><span class="tag">HTML/CSS</span><span class="tag">Bootstrap</span><span class="tag">AWS S3</span></div>
+      <div class="proj-arrow">View Project →</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="sec-label">Education</div>
+    <div class="sec-title">Academic <span>Background</span></div>
+  </div>
+  <div class="edu-row">
+    <div class="edu-card reveal">
+      <div class="edu-score">6.36</div>
+      <div class="edu-deg">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-school">Sandip University, Nashik</div>
+      <div class="edu-year">Graduated 2025</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-score">84%</div>
+      <div class="edu-deg">HSC – 12th Science (PCMB)</div>
+      <div class="edu-school">Maharashtra State Board</div>
+      <div class="edu-year">Higher Secondary Certificate</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-score">77%</div>
+      <div class="edu-deg">SSC – 10th Standard</div>
+      <div class="edu-school">Maharashtra State Board</div>
+      <div class="edu-year">Secondary School Certificate</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <div class="sec-label">Contact</div>
+    <div class="sec-title">Let's <span>Connect</span></div>
+    <p style="color:var(--muted);font-size:0.92rem;line-height:1.8;margin-bottom:1rem;">Open to Cloud & DevOps Engineering roles. Feel free to reach out — I respond promptly.</p>
+    <div class="contact-email"><a href="mailto:gorakhd2609@gmail.com">gorakhd2609@gmail.com</a></div>
+    <div class="contact-links">
+      <a href="tel:+918806228647" class="contact-pill">📞 +91 8806228647</a>
+      <a href="https://linkedin.com/in/gorakh-dorle-2609" target="_blank" class="contact-pill">💼 LinkedIn</a>
+      <a href="https://github.com/gorakhd2609" target="_blank" class="contact-pill">🐙 GitHub</a>
+      <a class="contact-pill">📍 Beed, Maharashtra</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Gorakh Dorle</div>
+  <div class="footer-copy">Cloud & DevOps Engineer · 2025</div>
+</footer>
+
+<script>
+// SKILL BARS
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar').forEach(b => b.style.width = b.dataset.w + '%');
+      skillObs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.3});
+document.querySelectorAll('.skill-block').forEach(g => skillObs.observe(g));
+
+// REVEAL
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>
